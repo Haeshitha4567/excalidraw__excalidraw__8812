@@ -1,0 +1,18 @@
+# Dockerfile for running excalidraw tests locally
+#
+# Build:   docker build -f handshake-test/Dockerfile.tests -t excalidraw-tests .
+# Run:     docker run --rm -v $(pwd):/app excalidraw-tests ./handshake-test/run_tests.sh
+# Shell:   docker run --rm -it -v $(pwd):/app excalidraw-tests
+
+FROM node:20-bookworm-slim
+
+# Install system deps only (git for husky/lockfile, no project deps)
+RUN apt-get update -y && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Use exact Yarn version from package.json (packageManager: yarn@1.22.22)
+RUN corepack enable && corepack prepare yarn@1.22.22 --activate
+
+WORKDIR /app
+ENTRYPOINT ["/bin/bash"]

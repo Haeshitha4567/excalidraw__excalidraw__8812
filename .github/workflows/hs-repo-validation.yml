@@ -1,0 +1,33 @@
+name: HS Repo Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'handshake-test/**'
+      - '**.py'
+      - '**.js'
+      - '**.ts'
+      - '**.go'
+      - '**.rs'
+  pull_request:
+    paths:
+      - 'handshake-test/**'
+      - '**.py'
+      - '**.js'
+      - '**.ts'
+      - '**.go'
+      - '**.rs'
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -f handshake-test/Dockerfile.tests -t hs-repo-validation .
+
+      - name: Run Docker tests
+        run: docker run --rm -v $(pwd):/app hs-repo-validation ./handshake-test/run_tests.sh
