@@ -71,6 +71,7 @@ export interface AppProps {
   customArgs?: any[];
   children: React.ReactNode;
   excalidrawLib: typeof TExcalidraw;
+  generateLinkForSelection?: (id: string, type: "element" | "group") => string;
 }
 
 export default function ExampleApp({

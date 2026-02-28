@@ -135,7 +135,9 @@ export type ActionName =
   | "autoResize"
   | "elementStats"
   | "searchMenu"
-  | "cropEditor";
+  | "cropEditor"
+  | "copyElementLink"
+  | "linkToElement";
 
 export type PanelComponentProps = {
   elements: readonly ExcalidrawElement[];
